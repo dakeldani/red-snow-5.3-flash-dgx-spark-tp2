@@ -1,0 +1,11 @@
+# Changelog
+
+## 2026-12-25 — initial
+
+- Repo created: TP=2 only (head + worker DGX Spark) on upstream TensorFold **v1.4.10** (release
+  archive sha256-pinned, no patches).
+- Own launcher: `start.sh` / `stop.sh`, `scripts/config.sh`, `scripts/serve-rank.sh`,
+  `scripts/nfs-export.sh` + `scripts/nfs-mount.sh` (userspace NFSv4.2 Ganesha sidecar),
+  `scripts/fetch-engine.sh`, `scripts/check.sh`, `scripts/rank-key.sh`, `scripts/smoke.sh`.
+- Default weight `dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw`; MTP drafts (pack layer 45); DFlash2
+  opt-in; vision; FP8 KV pages; 1,048,576 context; 4 streams.

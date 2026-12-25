@@ -1,0 +1,27 @@
+# Site overrides. Copy to scripts/local.sh and adjust; it is gitignored.
+# Every assignment uses VAR="${VAR:-…}" so an exported variable still wins over this file.
+
+# --- Hosts and the direct link ---
+# HEAD_HOST="${HEAD_HOST:-dagul}"
+# WORKER_HOST="${WORKER_HOST:-bab}"
+# LINK_SELF="${LINK_SELF:-10.100.241.2}"       # head address on the direct link
+# LINK_PEER="${LINK_PEER:-10.100.241.3}"       # worker address on the direct link
+# LINK_IFACE="${LINK_IFACE:-enP2p1s0f0np0}"
+# NCCL_IB_HCA="${NCCL_IB_HCA:-roceP2p1s0f0}"
+# NCCL_IB_GID_INDEX="${NCCL_IB_GID_INDEX:-3}"
+# TF_ROCE_GID_INDEX="${TF_ROCE_GID_INDEX:-3}"
+
+# --- Model ---
+# MODEL_ID="${MODEL_ID:-dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw}"
+# MODEL_REVISION="${MODEL_REVISION:-c0c13c5492d52ec290678452abd4e8ea7010818d}"
+# MODEL_DIR="${MODEL_DIR:-$HOME/runs/redsnow-exl3/pack}"
+
+# --- Serving ---
+# CONTEXT="${CONTEXT:-1048576}"
+# PARALLEL="${PARALLEL:-4}"
+# PROMPT_CACHE_GIB="${PROMPT_CACHE_GIB:-5}"
+# DRAFTER="${DRAFTER:-mtp}"                    # mtp | dflash2 | none
+# DRAFTER_DIR="${DRAFTER_DIR:-$HOME/.cache/glm53-single-spark/dflash2}"
+# KV_SHARE="${KV_SHARE:-0}"                    # 2 = test
+# THINKING="${THINKING:-0}"
+# REASONING_EFFORT="${REASONING_EFFORT:-xhigh}"
