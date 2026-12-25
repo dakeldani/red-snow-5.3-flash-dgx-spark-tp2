@@ -9,6 +9,7 @@ rank="${1:?usage: serve-rank.sh <0|1>}"
 
 # Engine environment — identical on both ranks.
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export LD_LIBRARY_PATH="$NCCL_LIB_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export NCCL_SOCKET_IFNAME="$LINK_IFACE"
 export NCCL_IB_HCA="$NCCL_IB_HCA"
 export NCCL_IB_GID_INDEX="$NCCL_IB_GID_INDEX"

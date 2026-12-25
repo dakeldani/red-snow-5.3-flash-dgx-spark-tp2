@@ -29,7 +29,7 @@ mkdir -p "$RUN_LOG_DIR" "$STATE_DIR"
 
 # --- preconditions ---
 [[ -x "$TF_BIN" ]] || die "tensorfold not found at $TF_BIN (run scripts/fetch-engine.sh)"
-[[ "$("$TF_BIN" --version 2>/dev/null || true)" == *"$TF_TAG"* ]] || die "tensorfold at $TF_BIN is not $TF_TAG"
+[[ "$("$TF_BIN" --version 2>/dev/null || true)" == *"${TF_TAG#v}"* ]] || die "tensorfold at $TF_BIN is not $TF_TAG"
 [[ -s "$RANK_SECRET" ]] || die "rank secret missing: $RANK_SECRET (run scripts/rank-key.sh)"
 [[ -s "$API_KEY_FILE" ]] || die "API key missing: $API_KEY_FILE (run scripts/rank-key.sh)"
 [[ -f "$MODEL_DIR/config.json" ]] || die "pack not found at $MODEL_DIR"
@@ -41,7 +41,7 @@ rsync -a --delete --exclude '.git' --exclude 'scripts/local.sh' --exclude 'logs/
 if [[ -f "$REPO_ROOT/scripts/local.sh" ]]; then
   ssh -o BatchMode=yes "$WORKER_HOST" "cat > $(printf '%q' "$WORKER_DIR/scripts/local.sh")" < "$REPO_ROOT/scripts/local.sh"
 fi
-ssh -o BatchMode=yes "$WORKER_HOST" "[[ -x $(printf '%q' "$TF_BIN") ]] && [[ \"\$($(printf '%q' "$TF_BIN") --version 2>/dev/null || true)\" == *\"$TF_TAG\"* ]]" \
+ssh -o BatchMode=yes "$WORKER_HOST" "[[ -x $(printf '%q' "$TF_BIN") ]] && [[ \"\$($(printf '%q' "$TF_BIN") --version 2>/dev/null || true)\" == *\"${TF_TAG#v}\"* ]]" \
   || die "tensorfold $TF_TAG missing on $WORKER_HOST (run scripts/fetch-engine.sh there)"
 
 # --- NFS export + worker mount ---
@@ -51,12 +51,15 @@ log "mounting export on $WORKER_HOST"
 ssh -o BatchMode=yes "$WORKER_HOST" "bash $(printf '%q' "$WORKER_DIR/scripts/nfs-mount.sh") mount"
 
 # --- rank 1 (worker), then rank 0 (head) ---
+# `cd …; setsid nohup … &` (semicolon) returns at once over ssh; `cd … && setsid … &` waits for the job.
+# The recorded pid is the tensorfold process itself (setsid may fork), found by its command line.
 log "starting rank 1 on $WORKER_HOST"
-ssh -o BatchMode=yes "$WORKER_HOST" "mkdir -p $(printf '%q' "$RUN_LOG_DIR"); cd $(printf '%q' "$WORKER_DIR") && setsid nohup ./scripts/serve-rank.sh 1 > $(printf '%q' "$RUN_LOG_DIR/rank1.log") 2>&1 < /dev/null & echo \$! > $(printf '%q' "$STATE_DIR/rank1.pid")"
+ssh -o BatchMode=yes "$WORKER_HOST" "mkdir -p $(printf '%q' "$RUN_LOG_DIR"); cd $(printf '%q' "$WORKER_DIR"); setsid nohup ./scripts/serve-rank.sh 1 > $(printf '%q' "$RUN_LOG_DIR/rank1.log") 2>&1 < /dev/null & sleep 1; pgrep -f '[s]erve $(printf '%s' "$MODEL_DIR") --tp 2 --rank 1' | head -1 > $(printf '%q' "$STATE_DIR/rank1.pid")"
 
 log "starting rank 0 on $HEAD_HOST"
 setsid nohup ./scripts/serve-rank.sh 0 > "$RUN_LOG_DIR/rank0.log" 2>&1 < /dev/null &
-echo $! > "$STATE_DIR/rank0.pid"
+sleep 1
+pgrep -f "[s]erve $MODEL_DIR --tp 2 --rank 0" | head -1 > "$STATE_DIR/rank0.pid"
 
 # --- wait for the API ---
 key="$(cat "$API_KEY_FILE")"

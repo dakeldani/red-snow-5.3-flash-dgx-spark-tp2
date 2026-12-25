@@ -9,7 +9,7 @@ pass() { printf '[OK]   %s\n' "$*"; ok=$((ok + 1)); }
 fail() { printf '[FAIL] %s\n' "$*"; bad=$((bad + 1)); }
 
 # Engine binary and pinned version
-if [[ -x "$TF_BIN" ]] && "$TF_BIN" --version 2>/dev/null | grep -q "$TF_TAG"; then
+if [[ -x "$TF_BIN" ]] && "$TF_BIN" --version 2>/dev/null | grep -q "${TF_TAG#v}"; then
   pass "tensorfold $TF_TAG at $TF_BIN"
 else
   fail "tensorfold $TF_TAG missing at $TF_BIN (run scripts/fetch-engine.sh)"

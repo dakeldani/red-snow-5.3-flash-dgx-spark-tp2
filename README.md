@@ -16,6 +16,9 @@ scripts — no fork of another recipe.
   10.100.241.0/24).
 - Docker on the head (only for the NFSv4.2 sidecar), `nfs-common` on the worker (`mount.nfs4`),
   passwordless `sudo` on the worker for the mount.
+- **NCCL 2** (`libnccl.so.2`, CUDA 13) for the CUDA ranks. `scripts/fetch-engine.sh` copies it out of
+  `nvcr.io/nvidia/pytorch:26.07-py3` when that image is present locally; otherwise put a
+  `libnccl.so.2` in `~/.local/share/tensorfold/nccl` (or `LD_LIBRARY_PATH`).
 - SSH key access from the head to the worker.
 - The pack on the head: `~/runs/redsnow-exl3/pack` (120 shards, 175,622,979,576 B) — or
   `tensorfold pull dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw@<revision>` on each host if the worker has
@@ -36,7 +39,8 @@ cp scripts/local.sh.example scripts/local.sh   # optional site overrides (gitign
    ```
    Downloads `tensorfold-1.4.10-linux-aarch64.tar.gz`, verifies sha256
    `acb535254eb6537e51c3f3f8094c8eee58dfbfef317b642a8c4f87ba21541579`, extracts to
-   `~/.local/share/tensorfold/v1.4.10`, links `~/.local/bin/tensorfold`.
+   `~/.local/share/tensorfold/v1.4.10`, links `~/.local/bin/tensorfold`, and places `libnccl.so.2`
+   in `~/.local/share/tensorfold/nccl` (copied from the NGC PyTorch image when present).
 2. **Secrets** — on the head (copies both files, mode 600, to the worker):
    ```sh
    scripts/rank-key.sh
@@ -118,6 +122,8 @@ New TensorFold 1.4.10 switches to evaluate (off by default): `TF_GLM_GRAPHS=1`, 
   and that the worker can reach `10.100.241.2` (`ping`).
 - **Startup refuses for memory** — read the engine's `model … GiB; … left after a … reserve` line in
   `~/.cache/redsnow-recipe/logs/rank0.log`; lower `--prompt-cache-gib`, `--parallel` or `--context`.
+- **`libnccl.so.2 is required for CUDA ranks`** — `scripts/fetch-engine.sh` places it in
+  `~/.local/share/tensorfold/nccl`; `scripts/serve-rank.sh` adds that dir to `LD_LIBRARY_PATH`.
 - **NCCL hangs** — check `NCCL_SOCKET_IFNAME=enP2p1s0f0np0`, `NCCL_IB_HCA=roceP2p1s0f0`,
   `NCCL_IB_GID_INDEX=3` (the RoCE v2 IPv4 GID of 10.100.241.x on both hosts, see `show_gids`), and
   that ports 29583/29584 are open between the hosts.

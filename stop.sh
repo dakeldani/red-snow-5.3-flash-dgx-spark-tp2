@@ -10,17 +10,17 @@ log() { printf '[rsf] %s\n' "$*"; }
 # --- rank 0 (head) ---
 if [[ -f "$STATE_DIR/rank0.pid" ]]; then
   pid="$(cat "$STATE_DIR/rank0.pid")"
-  if kill -0 "$pid" 2>/dev/null; then
+  if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
     kill "$pid" 2>/dev/null || true
     log "stopped rank 0 (pid $pid)"
   fi
   rm -f "$STATE_DIR/rank0.pid"
 fi
-pkill -f "scripts/serve-rank.sh 0" 2>/dev/null || true
+pkill -f "[t]ensorfold serve $MODEL_DIR .*--rank 0" 2>/dev/null || true
 
 # --- rank 1 (worker) + unmount ---
 if ssh -o BatchMode=yes "$WORKER_HOST" true 2>/dev/null; then
-  ssh -o BatchMode=yes "$WORKER_HOST" "if [[ -f $(printf '%q' "$STATE_DIR/rank1.pid") ]]; then p=\$(cat $(printf '%q' "$STATE_DIR/rank1.pid")); kill \$p 2>/dev/null || true; rm -f $(printf '%q' "$STATE_DIR/rank1.pid"); fi; pkill -f 'scripts/serve-rank.sh 1' 2>/dev/null || true"
+  ssh -o BatchMode=yes "$WORKER_HOST" "if [[ -f $(printf '%q' "$STATE_DIR/rank1.pid") ]]; then p=\$(cat $(printf '%q' "$STATE_DIR/rank1.pid")); [[ -z \$p ]] || kill \$p 2>/dev/null || true; rm -f $(printf '%q' "$STATE_DIR/rank1.pid"); fi; pkill -f '[t]ensorfold serve $(printf '%s' "$MODEL_DIR") .*--rank 1' 2>/dev/null || true"
   log "stopped rank 1 on $WORKER_HOST"
   ssh -o BatchMode=yes "$WORKER_HOST" "bash $(printf '%q' "$WORKER_DIR/scripts/nfs-mount.sh") umount" || true
 fi

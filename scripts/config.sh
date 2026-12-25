@@ -20,6 +20,7 @@ TF_ARCHIVE_URL="${TF_ARCHIVE_URL:-https://github.com/ashhart/TensorFold/releases
 TF_ARCHIVE_SHA256="${TF_ARCHIVE_SHA256:-acb535254eb6537e51c3f3f8094c8eee58dfbfef317b642a8c4f87ba21541579}"
 TF_DIST="${TF_DIST:-$HOME/.local/share/tensorfold/$TF_TAG}"
 TF_BIN="${TF_BIN:-$HOME/.local/bin/tensorfold}"
+NCCL_LIB_DIR="${NCCL_LIB_DIR:-$HOME/.local/share/tensorfold/nccl}"   # libnccl.so.2 for CUDA ranks
 
 # --- Model ---
 MODEL_ID="${MODEL_ID:-dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw}"
