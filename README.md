@@ -155,4 +155,4 @@ Full notices: [NOTICE.md](NOTICE.md) and [CREDITS.md](CREDITS.md).
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).

@@ -1,11 +1,12 @@
 # NOTICE
 
 red-snow-5.3-flash-dgx-spark-tp2 — RED-SNOW-5.3-Flash EXL3 4bpw on two DGX Sparks (TP=2)
-Copyright 2026 dakeldani. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)).
+Copyright 2026 dakeldani. Licensed under the MIT License (see [LICENSE](LICENSE)).
 
 This recipe builds on third-party work that keeps its own licence. If you redistribute it or a
-modified version, keep this notice and the notices below, and state what you changed (Apache-2.0,
-section 4). People and projects are credited in [CREDITS.md](CREDITS.md).
+modified version, keep this notice and the notices below; where a third-party licence asks for
+changes to be stated (Apache-2.0, section 4, for TensorFold), state them. People and projects are
+credited in [CREDITS.md](CREDITS.md).
 
 ## What is in this repository, and what is not
 

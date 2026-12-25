@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — license
+
+- License changed from Apache-2.0 to MIT, inherited from RED-SNOW's MIT.
+
 ## 2026-12-25 — initial
 
 - Repo created: TP=2 only (head + worker DGX Spark) on upstream TensorFold **v1.4.10** (release
