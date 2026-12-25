@@ -1,13 +1,31 @@
 # red-snow-5.3-flash-dgx-spark-tp2
 
-Serve **`dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw`** — a 4.0 bpw EXL3 (`mcg`) quantization of
+Serve **`dakeldani/red-snow-5.3-flash-exl3`** — a 4.0 bpw EXL3 (`mcg`) quantization of
 [`Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16`](https://huggingface.co/Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16)
 (`c0a7b6e3`), Blackfrost AI's red-team fine-tune of GLM-5.3-Flash — on **two NVIDIA DGX Sparks
 (GB10) at TP=2** with the [TensorFold](https://github.com/ashhart/TensorFold) native engine.
 
 TP=2 only: rank 0 is the head (HTTP API), rank 1 is the worker. The engine is upstream TensorFold
-**v1.4.10** from its official release archive (sha256-pinned, **no patches**); the recipe is our own
-scripts — no fork of another recipe.
+**v1.4.10** from its official release archive (sha256-pinned, **no patches**).
+
+## Why this weight
+
+`dakeldani/red-snow-5.3-flash-exl3` is the default because it is our own quant of the RED-SNOW
+red-team fine-tune, checked against its own BF16 source and validated on this recipe. The base
+GLM-5.3-Flash packs serve a different model.
+
+Fidelity to the BF16 source, measured with the malaiwah quant-fidelity-suite hidden-form panel (25
+contexts of 2,048 tokens, 51,175 scored positions, fp64 full-vocab KLD, this quant against RED-SNOW
+BF16 captured on the same GB10 stack):
+
+| Metric | Value | Better |
+|---|---:|---|
+| KL divergence (source → quant) | 0.014992 | lower |
+| Top-1 token agreement | 96.43% | higher |
+| Per-token KL, median / p95 / p99 / p99.9 / max | 0.000887 / 0.05466 / 0.21781 / 1.14977 / 4.77395 | lower |
+
+The recipe loads the pack without an overlay and `tensorfold verify` passes 4/4 (repeat, drafted,
+resumed, concurrent).
 
 ## Requirements
 
@@ -21,7 +39,7 @@ scripts — no fork of another recipe.
   `libnccl.so.2` in `~/.local/share/tensorfold/nccl` (or `LD_LIBRARY_PATH`).
 - SSH key access from the head to the worker.
 - The pack on the head: `~/runs/redsnow-exl3/pack` (120 shards, 175,622,979,576 B) — or
-  `tensorfold pull dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw@<revision>` on each host if the worker has
+  `tensorfold pull dakeldani/red-snow-5.3-flash-exl3@<revision>` on each host if the worker has
   ~165 GiB free.
 - Python 3 on both hosts (for `scripts/check.sh` and `scripts/smoke.sh`).
 
@@ -84,7 +102,7 @@ curl -s -H "Authorization: Bearer $(cat ~/.config/tensorfold/api.key)" http://12
 | Key | Value |
 |---|---|
 | Engine | TensorFold `v1.4.10` (`32e087d2…`), release archive sha256 `acb53525…541579` |
-| Weight | `dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw` @ pinned revision; `MODEL_DIR` `~/runs/redsnow-exl3/pack` |
+| Weight | `dakeldani/red-snow-5.3-flash-exl3` @ pinned revision; `MODEL_DIR` `~/runs/redsnow-exl3/pack` |
 | Parallelism | `--tp 2 --rank {0,1} --master 10.100.241.2 --master-port 29583` (+1 control port) |
 | HTTP | `--host 0.0.0.0 --port 8888 --name GLM-5.3-Flash`, `--api-key-file ~/.config/tensorfold/api.key` |
 | Window / streams | `--context 1048576 --parallel 4 --prompt-cache-gib 5` |

@@ -41,8 +41,8 @@ This recipe downloads the TensorFold v1.4.10 release archive
   and weights.
 - **Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16**
   (https://huggingface.co/Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16), MIT — the fine-tuned BF16 source.
-- **dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw**
-  (https://huggingface.co/dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw), MIT — the EXL3 4bpw pack this
+- **dakeldani/red-snow-5.3-flash-exl3**
+  (https://huggingface.co/dakeldani/red-snow-5.3-flash-exl3), MIT — the EXL3 4bpw pack this
   recipe serves.
 - **incoai/GLM-5.3-Flash-DFlash2** (https://huggingface.co/incoai/GLM-5.3-Flash-DFlash2),
   CC BY-NC-ND 4.0 — optional external drafter (`DRAFTER=dflash2`), downloaded by the user, never

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — lowercase HF repo name
+
+- HF pack renamed `dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw` → `dakeldani/red-snow-5.3-flash-exl3`;
+  `MODEL_ID`, README, NOTICE and the tests follow. Old URLs redirect.
+
 ## 2026-12-25 — license
 
 - License changed from Apache-2.0 to MIT, inherited from RED-SNOW's MIT.
@@ -11,5 +16,5 @@
 - Own launcher: `start.sh` / `stop.sh`, `scripts/config.sh`, `scripts/serve-rank.sh`,
   `scripts/nfs-export.sh` + `scripts/nfs-mount.sh` (userspace NFSv4.2 Ganesha sidecar),
   `scripts/fetch-engine.sh`, `scripts/check.sh`, `scripts/rank-key.sh`, `scripts/smoke.sh`.
-- Default weight `dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw`; MTP drafts (pack layer 45); DFlash2
+- Default weight `dakeldani/red-snow-5.3-flash-exl3`; MTP drafts (pack layer 45); DFlash2
   opt-in; vision; FP8 KV pages; 1,048,576 context; 4 streams.

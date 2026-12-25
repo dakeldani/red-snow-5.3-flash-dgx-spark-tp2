@@ -23,7 +23,7 @@ TF_BIN="${TF_BIN:-$HOME/.local/bin/tensorfold}"
 NCCL_LIB_DIR="${NCCL_LIB_DIR:-$HOME/.local/share/tensorfold/nccl}"   # libnccl.so.2 for CUDA ranks
 
 # --- Model ---
-MODEL_ID="${MODEL_ID:-dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw}"
+MODEL_ID="${MODEL_ID:-dakeldani/red-snow-5.3-flash-exl3}"
 MODEL_REVISION="${MODEL_REVISION:-c0c13c5492d52ec290678452abd4e8ea7010818d}"
 MODEL_DIR="${MODEL_DIR:-$HOME/runs/redsnow-exl3/pack}"
 
