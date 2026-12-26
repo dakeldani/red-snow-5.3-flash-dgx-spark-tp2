@@ -1,5 +1,7 @@
 # red-snow-5.3-flash-dgx-spark-tp2
 
+> AI agents: read [AGENTS.md](AGENTS.md) before preparing or changing this recipe.
+
 Serve **`dakeldani/red-snow-5.3-flash-exl3`** — a 4.0 bpw EXL3 (`mcg`) quantization of
 [`Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16`](https://huggingface.co/Blackfrost-AI/RED-SNOW-5.3-FLASH-BF16)
 (`c0a7b6e3`), Blackfrost AI's red-team fine-tune of GLM-5.3-Flash — on **two NVIDIA DGX Sparks

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — AGENTS.md
+
+- Added `AGENTS.md`: local deployment prep for AI agents (rules, order of operations, pitfalls) and
+  an agent pointer at the top of the README.
+
 ## 2026-12-25 — lowercase HF repo name
 
 - HF pack renamed `dakeldani/RED-SNOW-5.3-Flash-EXL3-4bpw` → `dakeldani/red-snow-5.3-flash-exl3`;
