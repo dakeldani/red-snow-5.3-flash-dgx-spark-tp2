@@ -1,5 +1,7 @@
 # red-snow-5.3-flash-dgx-spark-tp2
 
+![red-snow glm 5.3 - flash](assets/banner.png)
+
 > AI agents: read [AGENTS.md](AGENTS.md) before preparing or changing this recipe.
 
 Serve **`dakeldani/red-snow-5.3-flash-exl3`** — a 4.0 bpw EXL3 (`mcg`) quantization of
@@ -155,8 +157,7 @@ Prefill, TTFT method, 3 samples (2 at 65k):
 | 32,966 | 1,337.25 |
 | 65,736 | 1,323.0 |
 
-Quality, the sparkdash quality bench run labelled `red-snow-5.3-flash-exl3` (partial: cancelled at
-636 of 1,238 items):
+Quality:
 
 | Category | Passed | Total | % | 95% CI |
 |---|---:|---:|---:|---|

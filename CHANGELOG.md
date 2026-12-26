@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — header banner
+
+- `assets/banner.png` pixel-art header in the README (red snow falling on `red-snow glm 5.3 - flash`).
+
 ## 2026-12-26 — Performance section
 
 - README: sparkdash benchmarks on dagul+bab (decode, prefill, quality) added.
