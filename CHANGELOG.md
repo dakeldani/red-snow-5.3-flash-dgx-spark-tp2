@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — per-rank link settings for reversed-plane pairs
+## 1.0.1 — 2026-12-26
 
 - `scripts/config.sh`: `WORKER_LINK_IFACE`, `WORKER_NCCL_IB_HCA`, `WORKER_NCCL_IB_GID_INDEX`,
   `WORKER_TF_ROCE_GID_INDEX` (default empty → rank 1 uses the head values, so symmetric pairs are unchanged).
@@ -8,6 +8,7 @@
 - `scripts/check.sh`: role-aware link check — `ROLE=worker` swaps `LINK_SELF`/`LINK_PEER` and checks
   the worker's own interface.
 - `scripts/local.sh.example` documents the overrides; `DRY_RUN=1 ./start.sh` prints the worker link.
+- `docker/nfs-ganesha/Dockerfile`: create `/var/run/ganesha` so ganesha's default pid file can be opened.
 
 ## 1.0.0 — 2026-12-26
 
