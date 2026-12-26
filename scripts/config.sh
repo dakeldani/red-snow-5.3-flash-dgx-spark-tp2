@@ -27,11 +27,11 @@ MODEL_ID="${MODEL_ID:-dakeldani/red-snow-5.3-flash-exl3}"
 MODEL_REVISION="${MODEL_REVISION:-c0c13c5492d52ec290678452abd4e8ea7010818d}"
 MODEL_DIR="${MODEL_DIR:-$HOME/runs/redsnow-exl3/pack}"
 
-# --- Hosts and the direct link between them (10.100.241.0/24 on enP2p1s0f0np0) ---
-HEAD_HOST="${HEAD_HOST:-dagul}"
-WORKER_HOST="${WORKER_HOST:-bab}"
-LINK_SELF="${LINK_SELF:-10.100.241.2}"
-LINK_PEER="${LINK_PEER:-10.100.241.3}"
+# --- Hosts and the direct link between them (10.100.0.0/24 on enP2p1s0f0np0); example defaults ---
+HEAD_HOST="${HEAD_HOST:-dgx-spark-head}"
+WORKER_HOST="${WORKER_HOST:-dgx-spark-worker}"
+LINK_SELF="${LINK_SELF:-10.100.0.1}"
+LINK_PEER="${LINK_PEER:-10.100.0.2}"
 LINK_IFACE="${LINK_IFACE:-enP2p1s0f0np0}"
 NCCL_IB_HCA="${NCCL_IB_HCA:-roceP2p1s0f0}"
 NCCL_IB_GID_INDEX="${NCCL_IB_GID_INDEX:-3}"

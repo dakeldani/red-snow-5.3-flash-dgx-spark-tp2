@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 — 2026-12-25
+
+- Scrubbed site hostnames and the private link subnet from the public repo: defaults are now
+  `dgx-spark-head` / `dgx-spark-worker` and `10.100.0.1` / `10.100.0.2` (`scripts/config.sh`,
+  `scripts/local.sh.example`, `scripts/tests/run.sh`, README, AGENTS.md). Real site values live in
+  gitignored `scripts/local.sh`; a deployment with a filled `local.sh` is unaffected.
+
 ## 1.0.1 — 2026-12-26
 
 - `scripts/config.sh`: `WORKER_LINK_IFACE`, `WORKER_NCCL_IB_HCA`, `WORKER_NCCL_IB_GID_INDEX`,

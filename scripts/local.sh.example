@@ -2,10 +2,10 @@
 # Every assignment uses VAR="${VAR:-…}" so an exported variable still wins over this file.
 
 # --- Hosts and the direct link ---
-# HEAD_HOST="${HEAD_HOST:-dagul}"
-# WORKER_HOST="${WORKER_HOST:-bab}"
-# LINK_SELF="${LINK_SELF:-10.100.241.2}"       # head address on the direct link
-# LINK_PEER="${LINK_PEER:-10.100.241.3}"       # worker address on the direct link
+# HEAD_HOST="${HEAD_HOST:-dgx-spark-head}"
+# WORKER_HOST="${WORKER_HOST:-dgx-spark-worker}"
+# LINK_SELF="${LINK_SELF:-10.100.0.1}"         # head address on the direct link
+# LINK_PEER="${LINK_PEER:-10.100.0.2}"         # worker address on the direct link
 # LINK_IFACE="${LINK_IFACE:-enP2p1s0f0np0}"
 # NCCL_IB_HCA="${NCCL_IB_HCA:-roceP2p1s0f0}"
 # NCCL_IB_GID_INDEX="${NCCL_IB_GID_INDEX:-3}"

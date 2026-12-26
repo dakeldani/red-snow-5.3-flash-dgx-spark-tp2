@@ -22,9 +22,10 @@ Read `README.md` first for what the recipe is; this file is the order of operati
 
 1. **Fill the site file** on the head. From `scripts/local.sh.example`, set `HEAD_HOST`,
    `WORKER_HOST`, `LINK_SELF`, `LINK_PEER`, `LINK_IFACE`, `NCCL_IB_HCA`, `NCCL_IB_GID_INDEX`,
-   `TF_ROCE_GID_INDEX` (read the RoCE v2 IPv4 GID from `show_gids`), `MODEL_DIR`, `MODEL_REVISION`.
-   Exported variables override `local.sh`; the defaults in `scripts/config.sh` are dagul + bab on
-   `enP2p1s0f0np0`, 10.100.241.2 ↔ 10.100.241.3.
+   `TF_ROCE_GID_INDEX`, `WORKER_LINK_IFACE`, `WORKER_NCCL_IB_HCA`, `WORKER_NCCL_IB_GID_INDEX`,
+   `WORKER_TF_ROCE_GID_INDEX` (read the RoCE v2 IPv4 GID from `show_gids`), `MODEL_DIR`, `MODEL_REVISION`.
+   Exported variables override `local.sh`; the defaults in `scripts/config.sh` are `dgx-spark-head` +
+   `dgx-spark-worker` on `enP2p1s0f0np0`, 10.100.0.1 ↔ 10.100.0.2.
 2. **Check both hosts**: 2× NVIDIA GB10 (121 GiB unified memory each), driver R580+, glibc 2.28+,
    the direct link between them, Docker on the head, `nfs-common` (`mount.nfs4`) and passwordless
    `sudo` on the worker, ssh key access head → worker, Python 3 on both hosts.

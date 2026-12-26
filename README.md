@@ -73,7 +73,7 @@ cp scripts/local.sh.example scripts/local.sh   # optional site overrides (gitign
 3. **Pre-flight** — on the head, then on the worker over ssh:
    ```sh
    scripts/check.sh
-   ssh bab 'cd ~/.runners/red-snow-5.3-flash-dgx-spark-tp2 && scripts/check.sh'   # after the first sync
+   ssh dgx-spark-worker 'cd ~/.runners/red-snow-5.3-flash-dgx-spark-tp2 && ROLE=worker scripts/check.sh'   # after sync + NFS mount
    ```
    Checks: tensorfold v1.4.10, GB10, `tensorfold doctor`, memory ≥ 100 GiB available, disk,
    secrets (0600), the pack (`tensorfold exl3 inspect`: 37,152 `mcg` groups at 4.0 bpw), the direct
@@ -107,7 +107,7 @@ curl -s -H "Authorization: Bearer $(cat ~/.config/tensorfold/api.key)" http://12
 |---|---|
 | Engine | TensorFold `v1.4.10` (`32e087d2…`), release archive sha256 `acb53525…541579` |
 | Weight | `dakeldani/red-snow-5.3-flash-exl3` @ pinned revision; `MODEL_DIR` `~/runs/redsnow-exl3/pack` |
-| Parallelism | `--tp 2 --rank {0,1} --master 10.100.241.2 --master-port 29583` (+1 control port) |
+| Parallelism | `--tp 2 --rank {0,1} --master 10.100.0.1 --master-port 29583` (+1 control port) |
 | HTTP | `--host 0.0.0.0 --port 8888 --name GLM-5.3-Flash`, `--api-key-file ~/.config/tensorfold/api.key` |
 | Window / streams | `--context 1048576 --parallel 4 --prompt-cache-gib 5` |
 | KV | `--kv-cache fp8` with KV pages (`TF_KV_PAGES=on`) |
@@ -116,7 +116,7 @@ curl -s -H "Authorization: Bearer $(cat ~/.config/tensorfold/api.key)" http://12
 | Thinking | `--no-thinking --reasoning-effort xhigh` (request `chat_template_kwargs.enable_thinking` overrides) |
 | Engine env | `TENSORFOLD_MEMORY_RESERVE_GIB=6.5`, `TENSORFOLD_PREFILL_SHARE=0.68`, `TF_GLM_DENSE_BITS=8`, `TF_GLM_HEAD_BITS=16`, `TF_GLM_CLEAR_THINKING=0`, `TF_GLM_L2PF=1`, `TF_ROCE=1`, `TF_ROCE_MAX_KB=4096`, `NCCL_SOCKET_IFNAME=enP2p1s0f0np0`, `NCCL_IB_HCA=roceP2p1s0f0`, `NCCL_IB_GID_INDEX=3`, `TF_ROCE_GID_INDEX=3` |
 | Chat template | the pack's own `chat_template.jinja` (RED-SNOW template, image/video branches); `--chat-template FILE` overrides |
-| NFS sidecar | `rsf-nfs` (`rsf-nfs:local`), NFSv4 only, RO export of `MODEL_DIR` to 10.100.241.3 on 10.100.241.2:2049 |
+| NFS sidecar | `rsf-nfs` (`rsf-nfs:local`), NFSv4 only, RO export of `MODEL_DIR` to 10.100.0.2 on 10.100.0.1:2049 |
 
 New TensorFold 1.4.10 switches to evaluate (off by default): `TF_GLM_GRAPHS=1`, `TF_GLM_PDL=1`,
 `TF_GLM_MOE_DIRECT=1`, `TF_GLM_DSA_COLUMNS`, `TF_GLM_KV_SPLIT=1`, `TF_GLM_MTP_CHAIN=1`,
@@ -173,14 +173,14 @@ Quality:
   is missing or not passed: run `scripts/rank-key.sh`.
 - **`--rank-secret` refused** — the file must exist, be mode 600 and identical on both hosts
   (`sha256sum ~/.config/tensorfold/rank.key`).
-- **NFS mount fails** — check `docker logs rsf-nfs`, that port 2049 is listening on `10.100.241.2`,
-  and that the worker can reach `10.100.241.2` (`ping`).
+- **NFS mount fails** — check `docker logs rsf-nfs`, that port 2049 is listening on `10.100.0.1`,
+  and that the worker can reach `10.100.0.1` (`ping`).
 - **Startup refuses for memory** — read the engine's `model … GiB; … left after a … reserve` line in
   `~/.cache/redsnow-recipe/logs/rank0.log`; lower `--prompt-cache-gib`, `--parallel` or `--context`.
 - **`libnccl.so.2 is required for CUDA ranks`** — `scripts/fetch-engine.sh` places it in
   `~/.local/share/tensorfold/nccl`; `scripts/serve-rank.sh` adds that dir to `LD_LIBRARY_PATH`.
 - **NCCL hangs** — check `NCCL_SOCKET_IFNAME=enP2p1s0f0np0`, `NCCL_IB_HCA=roceP2p1s0f0`,
-  `NCCL_IB_GID_INDEX=3` (the RoCE v2 IPv4 GID of 10.100.241.x on both hosts, see `show_gids`), and
+  `NCCL_IB_GID_INDEX=3` (the RoCE v2 IPv4 GID of 10.100.0.x on both hosts, see `show_gids`), and
   that ports 29583/29584 are open between the hosts.
 
 ## Attributions
