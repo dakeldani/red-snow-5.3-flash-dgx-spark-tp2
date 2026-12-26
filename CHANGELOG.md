@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 — 2026-12-26
+
+First tagged release: RED-SNOW-5.3-Flash EXL3 4 bpw (`mcg`) on two DGX Sparks at TP=2, TensorFold
+v1.4.10 (release archive, sha256 pinned, no patches), own launcher (`start.sh` / `stop.sh`), NFSv4.2
+sidecar, MTP drafts by default. Validated on dagul+bab (`tensorfold verify` 4/4); fidelity to the
+BF16 source KLD 0.014992 / top-1 96.43%; sparkdash decode 35.41 tok/s at c=1, prefill 1,471.78 tok/s
+at 4k, quality 97.7%. MIT.
+
 ## 2026-12-26 — header banner
 
 - `assets/banner.png` pixel-art header in the README (red snow falling on `red-snow glm 5.3 - flash`).
