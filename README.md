@@ -132,6 +132,40 @@ New TensorFold 1.4.10 switches to evaluate (off by default): `TF_GLM_GRAPHS=1`, 
 - `scripts/local.sh` (gitignored) holds site overrides; values use `VAR="${VAR:-…}"` so exported
   variables win.
 
+## Performance
+
+Sparkdash benchmarks on two DGX Sparks (TP=2), 2026-12-26 UTC, served as `GLM-5.3-Flash`.
+
+Decode, concurrency 1–4, thinking on, 400 tokens, prose prompt:
+
+| Concurrency | Decode tok/s per stream | Aggregate tok/s | TTFT ms |
+|---:|---:|---:|---:|
+| 1 | 35.41 | 35.41 | 388.8 |
+| 2 | 19.25 | 38.05 | 600.8 |
+| 3 | 15.63 | 45.99 | 798.9 |
+| 4 | 13.63 | 52.76 | 1017.0 |
+
+Prefill, TTFT method, 3 samples (2 at 65k):
+
+| Prompt tokens | Prefill tok/s |
+|---:|---:|
+| 4,294 | 1,471.78 |
+| 8,390 | 1,399.3 |
+| 16,579 | 1,360.44 |
+| 32,966 | 1,337.25 |
+| 65,736 | 1,323.0 |
+
+Quality, the sparkdash quality bench run labelled `red-snow-5.3-flash-exl3` (partial: cancelled at
+636 of 1,238 items):
+
+| Category | Passed | Total | % | 95% CI |
+|---|---:|---:|---:|---|
+| qa | 149 | 150 | 99.3 | 96.3–99.9 |
+| reason | 198 | 200 | 99.5 | 97.2–99.9 |
+| arith | 198 | 200 | 99.0 | 96.4–99.7 |
+| track | 65 | 86 | 92.9 | 84.3–96.9 |
+| Overall | | | 97.7 | 95.9–99.1 |
+
 ## Troubleshooting
 
 - **`refusing to bind non-loopback host '0.0.0.0' without an API key`** — `~/.config/tensorfold/api.key`

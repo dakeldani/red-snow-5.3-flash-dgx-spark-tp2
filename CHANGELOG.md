@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 — Performance section
+
+- README: sparkdash benchmarks on dagul+bab (decode, prefill, quality) added.
+
 ## 2026-12-25 — AGENTS.md
 
 - Added `AGENTS.md`: local deployment prep for AI agents (rules, order of operations, pitfalls) and
