@@ -19,6 +19,7 @@ if [[ "$DRY_RUN" == 1 ]]; then
   log "model:   $MODEL_ID @ $MODEL_REVISION ($MODEL_DIR)"
   log "head:    $HEAD_HOST $LINK_SELF:$LINK_IFACE — rank 0, HTTP $HOST:$API_PORT, master port $MASTER_PORT"
   log "worker:  $WORKER_HOST $LINK_PEER — rank 1, NFS mount of $LINK_SELF:$MODEL_DIR"
+  log "worker link: ${WORKER_LINK_IFACE:-$LINK_IFACE} / ${WORKER_NCCL_IB_HCA:-$NCCL_IB_HCA} (GID ${WORKER_NCCL_IB_GID_INDEX:-$NCCL_IB_GID_INDEX}/${WORKER_TF_ROCE_GID_INDEX:-$TF_ROCE_GID_INDEX})"
   log "nfs:     sidecar $NFS_CONTAINER ($NFS_IMAGE) exporting $MODEL_DIR ro to $LINK_PEER on $LINK_SELF:$NFS_PORT"
   log "serve:   tensorfold serve $MODEL_DIR --tp 2 --rank {0,1} --master $LINK_SELF --master-port $MASTER_PORT --context $CONTEXT --parallel $PARALLEL --prompt-cache-gib $PROMPT_CACHE_GIB --kv-cache $KV_CACHE --vision --no-thinking --reasoning-effort $REASONING_EFFORT (drafter: $DRAFTER)"
   log "wait:    /v1/models (Bearer from $API_KEY_FILE), smoke chat, READY"

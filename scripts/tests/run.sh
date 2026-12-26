@@ -27,6 +27,7 @@ if (
   [[ "$LINK_SELF" == 10.100.241.2 && "$LINK_PEER" == 10.100.241.3 ]] || { echo "link addresses unexpected"; exit 1; }
   [[ "$API_PORT" == 8888 && "$MASTER_PORT" == 29583 && "$NFS_PORT" == 2049 ]] || { echo "ports unexpected"; exit 1; }
   [[ "$DRAFTER" == mtp ]] || { echo "DRAFTER default must be mtp"; exit 1; }
+  [[ -z "$WORKER_LINK_IFACE" && -z "$WORKER_NCCL_IB_HCA" ]] || { echo "WORKER_* defaults must be empty (head values)"; exit 1; }
   echo "config: ok"
 ); then :; else fail=1; fi
 

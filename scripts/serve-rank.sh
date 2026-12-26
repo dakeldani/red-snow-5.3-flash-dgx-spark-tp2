@@ -7,6 +7,15 @@ source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
 rank="${1:?usage: serve-rank.sh <0|1>}"
 [[ "$rank" == 0 || "$rank" == 1 ]] || { echo "rank must be 0 or 1" >&2; exit 2; }
 
+# Rank 1 on a reversed-plane pair uses its own interface/HCA/GID indices
+# (see config.sh); every other value stays identical to rank 0.
+if [[ "$rank" == 1 ]]; then
+  [[ -n "${WORKER_LINK_IFACE:-}" ]] && LINK_IFACE="$WORKER_LINK_IFACE"
+  [[ -n "${WORKER_NCCL_IB_HCA:-}" ]] && NCCL_IB_HCA="$WORKER_NCCL_IB_HCA"
+  [[ -n "${WORKER_NCCL_IB_GID_INDEX:-}" ]] && NCCL_IB_GID_INDEX="$WORKER_NCCL_IB_GID_INDEX"
+  [[ -n "${WORKER_TF_ROCE_GID_INDEX:-}" ]] && TF_ROCE_GID_INDEX="$WORKER_TF_ROCE_GID_INDEX"
+fi
+
 # Engine environment — identical on both ranks.
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export LD_LIBRARY_PATH="$NCCL_LIB_DIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

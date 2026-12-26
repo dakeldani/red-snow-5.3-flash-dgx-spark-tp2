@@ -51,9 +51,23 @@ else
   fail "pack not found at $MODEL_DIR"
 fi
 
-# Direct link
-if ping -c1 -W2 "$LINK_PEER" >/dev/null 2>&1; then pass "link: $LINK_PEER reachable"; else fail "link: $LINK_PEER unreachable"; fi
-if ip -br addr | grep -q "$LINK_SELF/"; then pass "link: $LINK_SELF on $(ip -br addr | awk -v a="$LINK_SELF/" 'index($0, a) {print $1}')"; else fail "link: $LINK_SELF not on any interface"; fi
+# Direct link. ROLE=head (default) checks LINK_SELF here and pings LINK_PEER;
+# ROLE=worker swaps them — LINK_SELF is the head's address, never present here —
+# and checks the worker's own interface when WORKER_LINK_IFACE is set.
+# Usage: scripts/check.sh  |  ROLE=worker scripts/check.sh
+ROLE="${ROLE:-head}"
+if [[ "$ROLE" == worker ]]; then
+  CHECK_SELF="$LINK_PEER"; CHECK_PEER="$LINK_SELF"
+  CHECK_IFACE="${WORKER_LINK_IFACE:-$LINK_IFACE}"
+else
+  CHECK_SELF="$LINK_SELF"; CHECK_PEER="$LINK_PEER"
+  CHECK_IFACE="$LINK_IFACE"
+fi
+if ping -c1 -W2 "$CHECK_PEER" >/dev/null 2>&1; then pass "link: $CHECK_PEER reachable"; else fail "link: $CHECK_PEER unreachable"; fi
+if ip -br addr | grep -q "$CHECK_SELF/"; then pass "link: $CHECK_SELF on $(ip -br addr | awk -v a="$CHECK_SELF/" 'index($0, a) {print $1}')"; else fail "link: $CHECK_SELF not on any interface"; fi
+if [[ "$ROLE" == worker && -n "${WORKER_LINK_IFACE:-}" ]] && ! ip -br addr | grep -q "^$CHECK_IFACE "; then
+  fail "link: worker interface $CHECK_IFACE not present"
+fi
 
 # Ports
 for p in "$API_PORT" "$MASTER_PORT" "$((MASTER_PORT + 1))" "$NFS_PORT"; do

@@ -36,6 +36,14 @@ LINK_IFACE="${LINK_IFACE:-enP2p1s0f0np0}"
 NCCL_IB_HCA="${NCCL_IB_HCA:-roceP2p1s0f0}"
 NCCL_IB_GID_INDEX="${NCCL_IB_GID_INDEX:-3}"
 TF_ROCE_GID_INDEX="${TF_ROCE_GID_INDEX:-3}"
+# Worker (rank 1) link overrides, for pairs whose fabric planes are wired in
+# reverse (head and worker put the same link address on different interfaces).
+# Empty (default) means rank 1 uses the head values above — symmetric pairs.
+# Set in scripts/local.sh; serve-rank.sh applies them only for rank 1.
+WORKER_LINK_IFACE="${WORKER_LINK_IFACE:-}"
+WORKER_NCCL_IB_HCA="${WORKER_NCCL_IB_HCA:-}"
+WORKER_NCCL_IB_GID_INDEX="${WORKER_NCCL_IB_GID_INDEX:-}"
+WORKER_TF_ROCE_GID_INDEX="${WORKER_TF_ROCE_GID_INDEX:-}"
 TF_ROCE="${TF_ROCE:-1}"
 TF_ROCE_MAX_KB="${TF_ROCE_MAX_KB:-4096}"
 

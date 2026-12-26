@@ -10,6 +10,13 @@
 # NCCL_IB_HCA="${NCCL_IB_HCA:-roceP2p1s0f0}"
 # NCCL_IB_GID_INDEX="${NCCL_IB_GID_INDEX:-3}"
 # TF_ROCE_GID_INDEX="${TF_ROCE_GID_INDEX:-3}"
+# Worker overrides — only on reversed-plane pairs (head and worker put the
+# same link address on different interfaces / different HCAs).
+# Unset (default) = worker uses the head values above (symmetric pairs).
+# WORKER_LINK_IFACE="${WORKER_LINK_IFACE:-<worker-interface>}"
+# WORKER_NCCL_IB_HCA="${WORKER_NCCL_IB_HCA:-<worker-hca>}"
+# WORKER_NCCL_IB_GID_INDEX="${WORKER_NCCL_IB_GID_INDEX:-3}"
+# WORKER_TF_ROCE_GID_INDEX="${WORKER_TF_ROCE_GID_INDEX:-3}"
 
 # --- Model ---
 # MODEL_ID="${MODEL_ID:-dakeldani/red-snow-5.3-flash-exl3}"
