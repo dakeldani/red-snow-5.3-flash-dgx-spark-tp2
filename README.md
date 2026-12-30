@@ -1,6 +1,6 @@
 # red-snow-5.3-flash-dgx-spark-tp2
 
-![red-snow glm 5.3 - flash](assets/banner.png)
+![red-snow glm 5.3 - flash](assets/banner.webp)
 
 > AI agents: read [AGENTS.md](AGENTS.md) before preparing or changing this recipe.
 
